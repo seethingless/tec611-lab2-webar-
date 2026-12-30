@@ -15,6 +15,9 @@ Notes for anyone (human or AI agent) changing this site. It is a static GitHub P
 | `A2.html`, `B3.html`, `B4.html`, `B5.html` | Lecturer's lab examples (Siti Sara Rais). `lab-support.js` adds the nav bar and status bar. Keep their scenes as supplied. | A-Frame + AR.js |
 | `cone-ar.html`, `kitten-ar.html` | Kitten pattern-marker AR (`kitten.patt`). | A-Frame + AR.js |
 | `cone-lab.html` | Landing page for the VLC cone project, in the hub theme. | none |
+| `lab1/` | Lab 1 chair and table models. | model-viewer |
+| `lab5/` | Lab 5 ORB result tables. Numbers come from the submitted report; do not change them without it. | none |
+| `lab9a/`, `lab9b/`, `lab9c/`, `lab10/`, `lab11/` | Hiro marker monitors fed over MQTT. All but 9A have a `sensor.html` publisher. The hub lists Lab 10 and 11 as one entry, as the class does. | A-Frame + AR.js + MQTT.js |
 | `*-marker.html`, `lab3-qr.html`, `lecturer-marker.html` | Printable marker and QR sheets. Keep them on a white background so they print and track well. | none |
 
 **Adding a new lab:** add a `<li class="project">` at the top of the timeline in `index.html` (newest first), with a transparent WebP thumbnail in `assets/thumbs/`. Move the `Latest` tag to it.

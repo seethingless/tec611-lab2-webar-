@@ -38,17 +38,17 @@
         <span class="title-bar" aria-hidden="true"></span>
         <p class="kicker">TEC611 coursework</p>
         <h1 id="page-title">WebAR<br>Labs</h1>
-        <p class="tagline">Five projects, from a cyclops in a party hat to a cone on a cat marker</p>
+        <p class="tagline">From a first Blender table to a motor you can monitor in AR</p>
       </div>
       <p class="lede">Every model here works three ways. Spin it in 3D, place it in your room on a supported phone, or point your camera at a printed marker and watch it appear.</p>
       <a class="btn btn-lg" href="#projects">See all projects</a>
     </div>
 
     <figure class="hero-stage" id="hero-stage">
-      <model-viewer id="hero-model" src="VLC_Cone.glb" alt="VLC-style traffic cone, the latest lab model" camera-controls disable-zoom auto-rotate rotation-per-second="18deg" auto-rotate-delay="0" interaction-prompt="none" camera-orbit="30deg 72deg 88%" min-camera-orbit="auto auto 60%" field-of-view="30deg" environment-image="neutral" shadow-intensity="0.9" shadow-softness="1" exposure="1.05" loading="eager">
+      <model-viewer id="hero-model" src="VLC_Cone.glb" alt="VLC-style traffic cone" camera-controls disable-zoom auto-rotate rotation-per-second="18deg" auto-rotate-delay="0" interaction-prompt="none" camera-orbit="30deg 72deg 88%" min-camera-orbit="auto auto 60%" field-of-view="30deg" environment-image="neutral" shadow-intensity="0.9" shadow-softness="1" exposure="1.05" loading="eager">
         <img slot="poster" src="assets/thumbs/cone.webp" alt="">
       </model-viewer>
-      <figcaption>The latest lab. Drag to turn it.</figcaption>
+      <figcaption>The VLC cone from the marker project. Drag to turn it.</figcaption>
     </figure>
 
     <ul class="modes glass" aria-label="Ways to view a model">
@@ -72,39 +72,25 @@
     <p class="section-intro">Newest first. Each model shows its true colours when you point at it.</p>
     <ol class="timeline">
       <li class="project">
-        <div class="when"><span class="tag">Latest</span></div>
-        <article class="project-card glass" aria-labelledby="p-lab11">
+        <div class="when"><time datetime="2026-12-09">9 Dec</time><span class="tag">Latest</span></div>
+        <article class="project-card glass" aria-labelledby="p-lab10-11">
           <a class="thumb" href="lab11/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/lab11.webp" alt="" loading="lazy"></a>
           <div class="project-body">
-            <p class="lab">Lab 11</p>
-            <h3 id="p-lab11">Temperature and vibration</h3>
-            <p>HIRO motor monitoring with two inputs and live MQTT.</p>
-            <a class="btn" href="lab11/">Open motor monitor</a>
-            <ul class="links" aria-label="More for Lab 11">
-              <li><a href="lab11/sensor.html">Sensor publisher</a></li>
+            <p class="lab">Lab 10 and 11</p>
+            <h3 id="p-lab10-11">Motor condition monitoring</h3>
+            <p>A motor on a Hiro marker that changes status from live MQTT readings. Lab 10 checks temperature. Lab 11 adds vibration.</p>
+            <a class="btn" href="lab11/">Open the Lab 11 monitor</a>
+            <ul class="links" aria-label="More for Lab 10 and 11">
+              <li><a href="lab11/sensor.html">Lab 11 sensor</a></li>
+              <li><a href="lab10/">Lab 10 monitor</a></li>
+              <li><a href="lab10/sensor.html">Lab 10 sensor</a></li>
             </ul>
           </div>
         </article>
       </li>
 
       <li class="project">
-        <div class="when"></div>
-        <article class="project-card glass" aria-labelledby="p-lab10">
-          <a class="thumb" href="lab10/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/lab10.webp" alt="" loading="lazy"></a>
-          <div class="project-body">
-            <p class="lab">Lab 10</p>
-            <h3 id="p-lab10">Motor temperature</h3>
-            <p>HIRO motor monitoring with temperature and live MQTT.</p>
-            <a class="btn" href="lab10/">Open motor monitor</a>
-            <ul class="links" aria-label="More for Lab 10">
-              <li><a href="lab10/sensor.html">Sensor publisher</a></li>
-            </ul>
-          </div>
-        </article>
-      </li>
-
-      <li class="project">
-        <div class="when"></div>
+        <div class="when"><time datetime="2026-12-09">9 Dec</time></div>
         <article class="project-card glass" aria-labelledby="p-lab9">
           <a class="thumb" href="lab9a/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/lab9.webp" alt="" loading="lazy"></a>
           <div class="project-body">
@@ -116,6 +102,19 @@
               <li><a href="lab9b/">Lab 9B</a></li>
               <li><a href="lab9c/">Lab 9C</a></li>
             </ul>
+          </div>
+        </article>
+      </li>
+
+      <li class="project">
+        <div class="when"><time datetime="2026-11-25">25 Nov</time></div>
+        <article class="project-card glass" aria-labelledby="p-lab5">
+          <a class="thumb" href="lab5/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/lab5.webp" alt="" loading="lazy"></a>
+          <div class="project-body">
+            <p class="lab">Lab 5</p>
+            <h3 id="p-lab5">Computer vision and marker features</h3>
+            <p>ORB keypoints and descriptor matching under rotation and image changes.</p>
+            <a class="btn" href="lab5/">Open the results</a>
           </div>
         </article>
       </li>
@@ -140,24 +139,11 @@
       </li>
 
       <li class="project">
-        <div class="when"></div>
-        <article class="project-card glass" aria-labelledby="p-lab5">
-          <a class="thumb" href="lab5/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/lab5.webp" alt="" loading="lazy"></a>
-          <div class="project-body">
-            <p class="lab">Lab 5</p>
-            <h3 id="p-lab5">Computer vision and marker features</h3>
-            <p>ORB keypoints and descriptor matching under rotation and image changes.</p>
-            <a class="btn" href="lab5/">Open the results</a>
-          </div>
-        </article>
-      </li>
-
-      <li class="project">
         <div class="when"><time datetime="2026-11-04">4 Nov</time></div>
         <article class="project-card glass" aria-labelledby="p-sofa">
           <a class="thumb" href="sofa.html" tabindex="-1" aria-hidden="true"><img class="wide" src="assets/thumbs/sofa.webp" alt="" width="640" height="390" loading="lazy"></a>
           <div class="project-body">
-            <p class="lab">Model optimisation</p>
+            <p class="lab">Lab 4</p>
             <h3 id="p-sofa">Optimised sofa</h3>
             <p>A corner sofa set with cushions, a blanket and coffee tables, ready to place in your room or on a marker.</p>
             <a class="btn" href="sofa.html">Open the sofa</a>
@@ -225,7 +211,7 @@
         </article>
       </li>
       <li class="project">
-        <div class="when"></div>
+        <div class="when"><time datetime="2026-10-07">7 Oct</time></div>
         <article class="project-card glass" aria-labelledby="p-lab1">
           <a class="thumb" href="lab1/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/chair.webp" alt="" loading="lazy"></a>
           <div class="project-body">

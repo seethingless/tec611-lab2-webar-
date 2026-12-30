@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TEC611 Lab 5 | ORB feature matching</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    main > * + * { margin-top: 1rem; }
+    main > h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; padding-bottom: .15em; }
+    main > h2 { margin-top: 2.5rem; }
+    main > h3 { margin-top: 1.75rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .6rem .5rem; border-bottom: 1px solid rgba(255,255,255,.16); text-align: right; }
+    th:first-child { text-align: left; }
+  </style>
 </head>
 <body>
 <main style="max-width:56rem;margin:2rem auto;padding:1rem">
@@ -23,12 +32,38 @@
       <tr><th scope="row">Grayscale</th><td>301</td><td>295</td><td>0</td></tr>
       <tr><th scope="row">Half scale</th><td>288</td><td>111</td><td>54</td></tr>
       <tr><th scope="row">Blur</th><td>300</td><td>119</td><td>59</td></tr>
-      <tr><th scope="row">Occlusion</th><td>273</td><td>95</td><td>47</td></tr>
+      <tr><th scope="row">Occlusion</th><td>293</td><td>95</td><td>47</td></tr>
+      <tr><th scope="row">15° rotation</th><td>300</td><td>166</td><td>79</td></tr>
     </tbody>
   </table>
-  <p>The original and grayscale comparisons had a median descriptor distance of zero. The strict below-median rule excluded distance-zero matches.</p>
+  <p>The zeros for the original and grayscale images do not mean the matching failed. Both matched almost perfectly, so the median descriptor distance was 0. The filter keeps only matches below the median, and nothing is below 0.</p>
   <h2>Custom marker</h2>
-  <p>Part B repeated the procedure using the kitten marker, with a separate run using the Mist image effect.</p>
+  <p>Part B repeated the procedure on my kitten marker, then again with the Paint 3D Mist effect applied.</p>
+  <h3>Kitten marker</h3>
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Keypoints</th><th scope="col">Mutual matches</th><th scope="col">Passed filter</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Original</th><td>300</td><td>293</td><td>0</td></tr>
+      <tr><th scope="row">Grayscale</th><td>300</td><td>293</td><td>0</td></tr>
+      <tr><th scope="row">Half scale</th><td>285</td><td>113</td><td>56</td></tr>
+      <tr><th scope="row">Blur</th><td>237</td><td>93</td><td>46</td></tr>
+      <tr><th scope="row">Occlusion</th><td>300</td><td>66</td><td>33</td></tr>
+      <tr><th scope="row">15° rotation</th><td>300</td><td>221</td><td>103</td></tr>
+    </tbody>
+  </table>
+  <h3>Kitten marker with Mist</h3>
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Keypoints</th><th scope="col">Mutual matches</th><th scope="col">Passed filter</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Original</th><td>300</td><td>293</td><td>0</td></tr>
+      <tr><th scope="row">Grayscale</th><td>300</td><td>293</td><td>0</td></tr>
+      <tr><th scope="row">Half scale</th><td>284</td><td>120</td><td>58</td></tr>
+      <tr><th scope="row">Blur</th><td>257</td><td>105</td><td>52</td></tr>
+      <tr><th scope="row">Occlusion</th><td>300</td><td>63</td><td>30</td></tr>
+    </tbody>
+  </table>
+  <p>After a 15° rotation, 107 of the 221 mutual matches on the Mist version passed the filter.</p>
+  <p>Occlusion hurt matching most on both kitten images: it left the fewest mutual matches.</p>
 </main>
 </body>
 </html>
