@@ -1,0 +1,33 @@
+:root { color-scheme: light; font: 16px/1.45 "Segoe UI", Arial, sans-serif; color: #172431; background: #edf2f4; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+#panel { width: min(100% - 2rem, 28rem); margin: 1rem; position: relative; z-index: 2; }
+header, section { padding: 0.9rem 1.15rem; margin: 0 0 .65rem; border: 1px solid #d2dde2; border-radius: 10px; background: #fff; }
+header { background: #153347; color: #fff; border-color: #153347; }
+h1, h2, p { margin: 0; }
+header h1 { font-size: 1.75rem; }
+.course { font-size: .86rem; color: #b5e7dd; }
+h2 { font-size: 1rem; margin-bottom: .45rem; }
+.instrument #state { display: inline-block; padding: .15rem .65rem; border-radius: 5px; font-weight: 700; }
+[data-state="normal"] { color: #004421; background: #c3efd4; }
+[data-state="warning"] { color: #643100; background: #ffe4bf; }
+[data-state="critical"] { color: #790d1d; background: #ffd6da; }
+#reading { font-size: 1.25rem; font-weight: 650; margin: .3rem 0 .1rem; }
+label { display: block; margin-top: .5rem; }
+output { font-weight: 650; margin-left: .5rem; }
+input[type="range"] { display: block; width: 100%; accent-color: #17634e; margin: .45rem 0; }
+input:not([type="range"]) { width: 100%; border: 1px solid #879ba7; border-radius: 6px; padding: .55rem; }
+.buttons { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: .55rem 0; }
+button { background: #17634e; color: white; border: 0; border-radius: 6px; font: inherit; padding: .45rem .65rem; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+a { color: #174e57; }
+.message { font-size: .88rem; color: #324d5a; margin-top: .4rem; }
+nav { margin: .5rem 0; }
+body.camera-active { background: transparent; }
+body.camera-active #panel { width: min(100% - 1rem, 23rem); margin: .5rem; }
+body.camera-active header, body.camera-active section { padding: .45rem .7rem; }
+body.camera-active header p, body.camera-active nav { display: none; }
+body.camera-active a-scene { position: fixed; inset: 0; z-index: 0; }
+@media (max-width: 600px) {
+  body.camera-active #panel { position: fixed; bottom: 0; left: 0; max-height: 50vh; overflow: auto; }
+}

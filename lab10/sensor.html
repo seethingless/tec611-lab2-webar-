@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 10 Motor Sensor Publisher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="publisher">
+  <main id="panel">
+    <header><p class="course">TEC611 · Lab 10</p><h1>Virtual motor sensor</h1><p>Publish simulated temperature readings to the monitor.</p></header>
+    <section aria-labelledby="publish-title">
+      <h2 id="publish-title">Sensor input</h2>
+      <label for="temp">Temperature <output id="temp-out" for="temp">40 °C</output></label>
+      <input id="temp" type="range" min="20" max="100" value="40">
+      <label for="group">Group code</label>
+      <input id="group" placeholder="Same code as the monitor" maxlength="40" autocomplete="off" spellcheck="false">
+      <div class="buttons"><button id="connect" type="button">Connect MQTT</button><button id="send" type="button" disabled>Publish</button></div>
+      <p id="network" class="message" role="status">Not connected</p>
+      <pre id="payload" aria-live="polite"></pre>
+    </section>
+    <p class="message">Use an anonymous group code and simulated values on the public broker.</p>
+    <nav><a href="index.html">Motor monitor</a></nav>
+  </main>
+</body>
+</html>

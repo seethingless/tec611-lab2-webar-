@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 10 Motor Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.7/aframe/build/aframe-ar.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="monitor">
+  <main id="panel">
+    <header><p class="course">TEC611 · Lab 10</p><h1>Motor monitor</h1><p>Simulated electric motor temperature</p></header>
+    <section aria-labelledby="reading-title" class="instrument">
+      <h2 id="reading-title">Motor status</h2>
+      <span id="state" data-state="normal">Normal</span>
+      <p id="reading" aria-live="polite"></p>
+      <p id="action"></p>
+    </section>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">Input</h2>
+      <label for="temp">Temperature <output id="temp-out" for="temp">40 °C</output></label>
+      <input id="temp" type="range" min="20" max="100" value="40">
+      <div class="buttons"><button id="local" type="button">Local mode</button><button id="connect" type="button">Connect MQTT</button></div>
+      <label for="group">Group code</label>
+      <input id="group" placeholder="e.g. motor-7q4k91" maxlength="40" autocomplete="off" spellcheck="false">
+      <p id="network" class="message" role="status">Local mode · no network transmission</p>
+    </section>
+    <section aria-labelledby="camera-title">
+      <h2 id="camera-title">Marker AR</h2>
+      <div class="buttons"><button id="camera" type="button">Start AR camera</button><a href="hiro.png" target="_blank" rel="noopener">Open HIRO marker</a></div>
+      <p id="camera-status" class="message" role="status">Display the marker on a second screen or print it.</p>
+    </section>
+    <nav><a href="sensor.html">Desktop sensor publisher</a></nav>
+  </main>
+  <template id="camera-scene">
+    <a-scene embedded vr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false;">
+      <a-marker id="marker" preset="hiro">
+        <a-cylinder id="motor" rotation="0 0 90" radius="0.35" height="0.9" position="0 0.4 0" color="green"></a-cylinder>
+        <a-cylinder rotation="0 0 90" radius="0.1" height="0.4" position="0.6 0.4 0" color="silver"></a-cylinder>
+        <a-box position="0 0.1 0" scale="1.5 0.15 0.8" color="#555"></a-box>
+        <a-text id="label" align="center" width="3" position="0 1.1 0" rotation="-90 0 0" color="white"></a-text>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </template>
+</body>
+</html>

@@ -1,0 +1,6 @@
+body { margin: 0; overflow: hidden; font-family: Arial; }
+#panel { position: fixed; top: 10px; left: 10px;
+  z-index: 1000; background: white; padding: 12px;
+  border-radius: 8px; max-width: 90%; }
+button, input { margin: 3px; padding: 6px; }
+#status, #reading { margin-top: 6px; }
