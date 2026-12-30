@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEC611 Lab 5 | ORB feature matching</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main style="max-width:56rem;margin:2rem auto;padding:1rem">
+  <a href="../">Back to TEC611 labs</a>
+  <h1>Lab 5 · ORB feature matching</h1>
+  <p>In Part A, ORB found 301 keypoints in the original scene and 288 in the half-scale version. A 15° rotation produced 166 mutual matches, of which 79 passed the distance filter.</p>
+  <figure>
+    <img src="../assets/thumbs/lab5.webp" alt="ORB feature correspondences between the original and rotated scenes" style="max-width:100%;height:auto">
+    <figcaption>ORB feature matches after a 15° rotation.</figcaption>
+  </figure>
+  <h2>Image variants</h2>
+  <table>
+    <thead><tr><th scope="col">Variant</th><th scope="col">Keypoints</th><th scope="col">Mutual matches</th><th scope="col">Passed filter</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Original</th><td>301</td><td>295</td><td>0</td></tr>
+      <tr><th scope="row">Grayscale</th><td>301</td><td>295</td><td>0</td></tr>
+      <tr><th scope="row">Half scale</th><td>288</td><td>111</td><td>54</td></tr>
+      <tr><th scope="row">Blur</th><td>300</td><td>119</td><td>59</td></tr>
+      <tr><th scope="row">Occlusion</th><td>273</td><td>95</td><td>47</td></tr>
+    </tbody>
+  </table>
+  <p>The original and grayscale comparisons had a median descriptor distance of zero. The strict below-median rule excluded distance-zero matches.</p>
+  <h2>Custom marker</h2>
+  <p>Part B repeated the procedure using the kitten marker, with a separate run using the Mist image effect.</p>
+</main>
+</body>
+</html>
